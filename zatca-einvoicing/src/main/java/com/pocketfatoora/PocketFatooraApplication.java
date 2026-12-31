@@ -1,5 +1,6 @@
 package com.pocketfatoora;
 
+import com.pocketfatoora.config.ZatcaSdkEnvironmentInitializer;
 import java.security.Security;
 import org.bouncycastle.jce.provider.BouncyCastleProvider;
 import org.springframework.boot.SpringApplication;
@@ -18,6 +19,8 @@ public class PocketFatooraApplication {
     }
 
     public static void main(String[] args) {
-        SpringApplication.run(PocketFatooraApplication.class, args);
+        SpringApplication app = new SpringApplication(PocketFatooraApplication.class);
+        app.addInitializers(new ZatcaSdkEnvironmentInitializer());
+        app.run(args);
     }
 }

@@ -3,7 +3,6 @@ package com.pocketfatoora.entity;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import javax.persistence.*;
-
 import lombok.Data;
 
 @Entity
@@ -34,8 +33,7 @@ public class SupplierReceipt {
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal vatAmount;
 
-    @Lob
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, columnDefinition = "text")
     private String rawQrBase64;
 
     private String receiptImageUrl;

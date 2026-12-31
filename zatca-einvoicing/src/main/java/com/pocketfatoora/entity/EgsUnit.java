@@ -59,8 +59,8 @@ public class EgsUnit {
     @Column(nullable = false)
     private Integer monthlyInvoiceCount = 0;
 
-    private LocalDate planExpiryDate; // null for FREE
-    private LocalDate quotaResetDate; // next reset date
+    private LocalDate planExpiryDate;
+    private LocalDate quotaResetDate;
 
     private LocalDateTime createdAt = LocalDateTime.now();
 }
